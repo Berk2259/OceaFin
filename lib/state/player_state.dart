@@ -1,15 +1,21 @@
 import 'package:flutter/foundation.dart';
+import 'package:oceafin/data/rod_catalog.dart';
 import 'package:oceafin/models/fish.dart';
+import 'package:oceafin/models/rod.dart';
 
 class PlayerState extends ChangeNotifier {
   int gold = 0;
   int pearls = 15;
-  int rodLevel = 1;
 
   // Koleksiyon: balık id -> tutulan en yüksek ağırlık (kg)
   final Map<String, double> bestWeights = {};
 
-  int get upgradeCost => rodLevel * 50;
+  // Açık oltalar (başlangıçta sadece Ahşap Olta açık)
+  final Set<String> unlockedRodIds = {'wood'};
+  String equippedRodId = 'wood';
+
+  Rod get equippedRod =>
+      rodCatalog.firstWhere((r) => r.id == equippedRodId);
 
   // Balık tutulduğunda çağrılır
   void catchFish(Fish fish, double weight) {
@@ -23,12 +29,16 @@ class PlayerState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Olta geliştirildiğinde çağrılır
-  bool upgradeRod() {
-    if (gold < upgradeCost) return false;
-    gold -= upgradeCost;
-    rodLevel++;
+  // Oltayı kuşan
+  void equipRod(String rodId) {
+    if (!unlockedRodIds.contains(rodId)) return;
+    equippedRodId = rodId;
     notifyListeners();
-    return true;
+  }
+
+  // Sandıktan yeni olta çıkınca aç
+  void unlockRod(String rodId) {
+    unlockedRodIds.add(rodId);
+    notifyListeners();
   }
 }
