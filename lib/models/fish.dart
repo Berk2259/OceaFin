@@ -8,7 +8,7 @@ class Fish {
   final double maxWeight;
   final double difficulty;
   final int baseGold;
-
+  final String imagePath;
   Fish({
     required this.id,
     required this.name,
@@ -17,5 +17,6 @@ class Fish {
     required this.maxWeight,
     required this.difficulty,
     required this.baseGold,
+    required this.imagePath,
   });
 }

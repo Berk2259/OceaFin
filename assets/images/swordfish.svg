@@ -1,0 +1,17 @@
+<svg viewBox="0 0 130 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="swordBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="48%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 38 L5 14 L15 38 L5 62 Z" fill="#4338ca" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 27 C52 6, 70 4, 78 14 C72 20, 68 25, 68 29 Z" fill="#7c3aed" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M56 49 L64 62 L72 48 Z" fill="#a5b4fc" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M18 38 C32 23, 72 22, 92 33 L126 35 L92 41 C72 53, 32 52, 18 38 Z" fill="url(#swordBody)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M30 36 C54 31, 78 32, 114 35" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="84" cy="34" r="4.2" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="85" cy="34" r="2.1" fill="#0f172a"/>
+  <circle cx="85.8" cy="33" r="0.8" fill="#ffffff"/>
+</svg>

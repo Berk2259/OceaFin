@@ -1,0 +1,18 @@
+<svg viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="macBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="48%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 35 L4 14 L14 35 L4 56 Z" fill="#0d9488" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 20 L58 9 L66 20 Z" fill="#14b8a6" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M52 50 L62 59 L68 48 Z" fill="#99f6e4" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M18 35 C34 15, 86 14, 113 35 C86 56, 34 55, 18 35 Z" fill="url(#macBody)" stroke="#0f172a" stroke-width="2.2"/>
+  <path d="M42 22 L46 31 M52 19 L55 30 M62 18 L64 30 M72 19 L74 30 M82 21 L83 30" stroke="#134e4a" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M87 25 Q83 35 87 45" stroke="#134e4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="98" cy="32" r="4.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="99.2" cy="32" r="2.3" fill="#0f172a"/>
+  <circle cx="100" cy="31" r="0.9" fill="#ffffff"/>
+</svg>

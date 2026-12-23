@@ -9,6 +9,7 @@ final List<Fish> fishCatalog = [
     maxWeight: 0.6,
     difficulty: 0.1,
     baseGold: 10,
+    imagePath: 'assets/images/sardine.svg',
   ),
   Fish(
     id: 'mackerel',
@@ -18,6 +19,7 @@ final List<Fish> fishCatalog = [
     maxWeight: 1.5,
     difficulty: 0.3,
     baseGold: 20,
+    imagePath: 'assets/images/mackerel.svg',
   ),
   Fish(
     id: 'clownfish',
@@ -27,6 +29,7 @@ final List<Fish> fishCatalog = [
     maxWeight: 0.8,
     difficulty: 0.5,
     baseGold: 50,
+    imagePath: 'assets/images/clownfish.svg',
   ),
   Fish(
     id: 'swordfish',
@@ -36,6 +39,7 @@ final List<Fish> fishCatalog = [
     maxWeight: 45.0,
     difficulty: 0.75,
     baseGold: 150,
+    imagePath: 'assets/images/swordfish.svg',
   ),
   Fish(
     id: 'golden_koi',
@@ -45,5 +49,6 @@ final List<Fish> fishCatalog = [
     maxWeight: 12.0,
     difficulty: 0.9,
     baseGold: 500,
+    imagePath: 'assets/images/golden_koi.svg',
   ),
 ];

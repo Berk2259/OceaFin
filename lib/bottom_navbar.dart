@@ -1,7 +1,7 @@
 import 'package:custom_navigation_bar/custom_navigation_bar.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:oceafin/Screens/hook_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:oceafin/Screens/screens.dart';
+import 'package:oceafin/state/player_state.dart';
 
 class BottomNavbar extends StatefulWidget {
   const new({super.key});
@@ -12,8 +12,8 @@ class BottomNavbar extends StatefulWidget {
 
 class _BottomNavbarState extends State<BottomNavbar> {
   int _currentIndex = 0;
-
-  final List<Widget> _pages = [HookScreen(), CatalogScreen(), StoreScreen()];
+  final PlayerState _playerState = PlayerState();
+  late final List<Widget> _pages = [HookScreen(), CatalogScreen(playerState: _playerState), StoreScreen()];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
