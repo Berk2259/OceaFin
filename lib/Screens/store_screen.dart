@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:oceafin/state/player_state.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:oceafin/Screens/rods_screen.dart';
+import 'package:oceafin/widgets/game_button.dart';
+import 'package:oceafin/models/chest_reward.dart';
+import 'package:oceafin/widgets/chest_open_dialog.dart';
 
 class StoreScreen extends StatelessWidget {
   final PlayerState playerState;
@@ -36,7 +39,10 @@ class StoreScreen extends StatelessWidget {
 
               // 2. Koyu Ahşap "Kaptan'ın Dükkanı" Barı
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
                 decoration: const BoxDecoration(
                   color: Color(0xFF3B2618),
                   border: Border(
@@ -78,7 +84,7 @@ class StoreScreen extends StatelessWidget {
               ),
 
               // İçerik buraya gelecek (Parça 2, 3, 4)
-                            Expanded(
+              Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
                   children: [
@@ -104,7 +110,10 @@ class StoreScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFFDE047),
                                     borderRadius: BorderRadius.circular(999),
@@ -130,7 +139,10 @@ class StoreScreen extends StatelessWidget {
                                 const SizedBox(height: 2),
                                 const Text(
                                   '1x Efsanevi Sandık + 100 💎',
-                                  style: TextStyle(color: Colors.white70, fontSize: 11.5),
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 11.5,
+                                  ),
                                 ),
                               ],
                             ),
@@ -141,10 +153,16 @@ class StoreScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(13),
                               ),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 9,
+                                ),
                                 decoration: BoxDecoration(
                                   gradient: const LinearGradient(
-                                    colors: [Color(0xFF4ADE80), Color(0xFF16A34A)],
+                                    colors: [
+                                      Color(0xFF4ADE80),
+                                      Color(0xFF16A34A),
+                                    ],
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                   ),
@@ -168,78 +186,77 @@ class StoreScreen extends StatelessWidget {
                     const SizedBox(height: 12),
 
                     // 2. Aktif Olta Şeridi
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(2, 2, 2, 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD6C09D),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Material(
-                        color: const Color(0xFFFFFDF8),
-                        borderRadius: BorderRadius.circular(14),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(14),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => RodsScreen(playerState: playerState),
-                              ),
-                            );
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  Container(
-                                    width: 40,
-                                    height: 40,
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFFEF3C7),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: SvgPicture.asset(
-                                      playerState.equippedRod.imagePath,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Aktif: ${playerState.equippedRod.name}',
-                                        style: const TextStyle(
-                                          fontSize: 13.5,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0xFF291D14),
-                                        ),
-                                      ),
-                                      Text(
-                                        '${playerState.equippedRod.rarity.name.toUpperCase()} • +${playerState.equippedRod.powerBonus}% Güç',
-                                        style: const TextStyle(fontSize: 11, color: Color(0xFF785A3D)),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              const Text(
-                                'Oltalarım ›',
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFFB45309),
-                                ),
-                              ),
-                            ],
+                    GameButton(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                RodsScreen(playerState: playerState),
                           ),
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFFDF8),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFEF3C7),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    playerState.equippedRod.imagePath,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Aktif: ${playerState.equippedRod.name}',
+                                      style: const TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF291D14),
+                                      ),
+                                    ),
+                                    Text(
+                                      '${playerState.equippedRod.rarity.name.toUpperCase()} • +${playerState.equippedRod.powerBonus}% Güç',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: Color(0xFF785A3D),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const Text(
+                              'Oltalarım ›',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFFB45309),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ),
 
                     const SizedBox(height: 16),
 
@@ -278,6 +295,8 @@ class StoreScreen extends StatelessWidget {
                             price: '🪙 100',
                             borderColor: const Color(0xFFB45309),
                             btnColor: const Color(0xFFB45309),
+                            onTap: () =>
+                                _tryOpenChest(context, ChestType.wooden),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -288,6 +307,8 @@ class StoreScreen extends StatelessWidget {
                             price: '💎 25',
                             borderColor: const Color(0xFF2563EB),
                             btnColor: const Color(0xFF2563EB),
+                            onTap: () =>
+                                _tryOpenChest(context, ChestType.silver),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -298,6 +319,8 @@ class StoreScreen extends StatelessWidget {
                             price: '💎 80',
                             borderColor: const Color(0xFFF59E0B),
                             btnColor: const Color(0xFFD97706),
+                            onTap: () =>
+                                _tryOpenChest(context, ChestType.legendary),
                           ),
                         ),
                       ],
@@ -306,14 +329,16 @@ class StoreScreen extends StatelessWidget {
                     const SizedBox(height: 14),
 
                     // 5. Günlük Ücretsiz Sandık
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(2, 2, 2, 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF34D399),
-                        borderRadius: BorderRadius.circular(18),
-                      ),
+                    GameButton(
+                      borderColor: const Color(0xFF34D399),
+                      borderRadius: 18,
+                      depth: 5,
+                      onTap: () => _tryOpenChest(context, ChestType.daily),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 11,
+                        ),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
                             colors: [Color(0xFFECFDF5), Color(0xFFD1FAE5)],
@@ -325,7 +350,10 @@ class StoreScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                SvgPicture.asset('assets/images/daily_chest.svg', height: 40),
+                                SvgPicture.asset(
+                                  'assets/images/daily_chest.svg',
+                                  height: 40,
+                                ),
                                 const SizedBox(width: 10),
                                 const Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,7 +368,10 @@ class StoreScreen extends StatelessWidget {
                                     ),
                                     Text(
                                       'Bugünkü hakkın hazır!',
-                                      style: TextStyle(fontSize: 11, color: Color(0xFF047857)),
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: Color(0xFF047857),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -353,7 +384,10 @@ class StoreScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 7,
+                                ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF10B981),
                                   borderRadius: BorderRadius.circular(12),
@@ -381,19 +415,41 @@ class StoreScreen extends StatelessWidget {
       },
     );
   }
-    Widget _buildChestCard({
+
+  void _tryOpenChest(BuildContext context, ChestType type) {
+    final reward = playerState.openChest(type);
+    if (reward == null) {
+      showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+          title: const Text('Yetersiz Bakiye'),
+          content: const Text('Bu sandığı açmak için yeterli altının veya elmasın yok!'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Tamam'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    showChestOpenDialog(context, chestType: type, reward: reward);
+  }
+
+  Widget _buildChestCard({
     required String svgPath,
     required String title,
     required String price,
     required Color borderColor,
     required Color btnColor,
+    required VoidCallback onTap,
   }) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(2, 2, 2, 5),
-      decoration: BoxDecoration(
-        color: borderColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
+    return GameButton(
+      borderColor: borderColor,
+      borderRadius: 16,
+      depth: 5,
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
         decoration: BoxDecoration(
