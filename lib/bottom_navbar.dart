@@ -13,7 +13,7 @@ class BottomNavbar extends StatefulWidget {
 class _BottomNavbarState extends State<BottomNavbar> {
   int _currentIndex = 0;
   final PlayerState _playerState = PlayerState();
-  late final List<Widget> _pages = [HookScreen(), CatalogScreen(playerState: _playerState), StoreScreen()];
+  late final List<Widget> _pages = [HookScreen(), CatalogScreen(playerState: _playerState), StoreScreen(playerState: _playerState)];
   @override
   Widget build(BuildContext context) {
     return Scaffold(

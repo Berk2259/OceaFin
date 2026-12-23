@@ -3,6 +3,7 @@ import 'package:oceafin/models/fish.dart';
 
 class PlayerState extends ChangeNotifier {
   int gold = 0;
+  int pearls = 15;
   int rodLevel = 1;
 
   // Koleksiyon: balık id -> tutulan en yüksek ağırlık (kg)
